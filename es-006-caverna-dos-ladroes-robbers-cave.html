@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ES-006 · Caverna dos Ladrões (Robbers Cave) · Radar de Experimentos Sociais</title>
+<style>
+:root {
+  --bg-0: #ffffff;
+  --bg-1: #f7f7f9;
+  --bg-2: #eeeef2;
+  --bg-3: #e4e4ea;
+  --accent: #f97316;
+  --accent-rgb: 249,115,22;
+  --text-0: #1a1a2e;
+  --text-1: #2d2d44;
+  --text-2: #4a4a62;
+  --text-3: #6e6e88;
+  --border-0: #e0e0e8;
+  --c0: #f97316;
+  --c1: #3b5bdb;
+  --c2: #8b5cf6;
+  --c3: #ef4444;
+  --c4: #f97316;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+.page { max-width: 920px; margin: 0 auto; padding: 48px 28px 100px; }
+.topbar {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 36px;
+  font-size: 11px; color: var(--text-3); text-transform: uppercase;
+  letter-spacing: 0.12em; font-weight: 600; flex-wrap: wrap;
+}
+.topbar .block {
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent); padding: 4px 12px; border-radius: 20px; font-weight: 700;
+}
+.topbar .sep { color: var(--border-0); margin: 0 4px; }
+.topbar a { color: var(--text-3); text-decoration: none; transition: color .2s; }
+.topbar a:hover { color: var(--accent); }
+.hero { margin-bottom: 48px; }
+.hero .num {
+  font-size: 84px; font-weight: 900; color: rgba(var(--accent-rgb), 0.1);
+  line-height: 1; margin-bottom: -20px; letter-spacing: -3px;
+}
+.hero h1 {
+  font-size: 44px; font-weight: 800; color: var(--text-0);
+  margin-bottom: 14px; letter-spacing: -0.5px; line-height: 1.15;
+}
+.hero .anchor {
+  font-size: 18px; color: var(--text-1); font-style: italic;
+  border-left: 3px solid var(--accent); padding-left: 18px; margin-bottom: 22px;
+  max-width: 700px; line-height: 1.6;
+}
+.hero .meta {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  font-size: 11px; color: var(--text-3); margin-bottom: 20px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.hero .meta span {
+  background: var(--bg-2); padding: 5px 12px;
+  border-radius: 8px; border: 1px solid var(--border-0); font-weight: 600;
+}
+.hero .desc { font-size: 16px; color: var(--text-1); max-width: 720px; line-height: 1.8; }
+section { margin-bottom: 56px; }
+section h2 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); margin-bottom: 22px;
+  display: flex; align-items: center; gap: 12px; font-weight: 700;
+}
+section h2::before {
+  content: ''; width: 28px; height: 2px;
+  background: var(--accent); border-radius: 1px;
+}
+p {
+  font-size: 16px; color: var(--text-1); margin-bottom: 16px;
+  max-width: 720px; line-height: 1.8;
+}
+p strong { color: var(--text-0); font-weight: 700; }
+.child-box {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08) 0%, rgba(var(--accent-rgb), 0.03) 100%);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px; padding: 24px 28px; margin: 18px 0;
+}
+.child-box .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--accent); font-weight: 700; margin-bottom: 10px;
+}
+.child-box p { color: var(--text-1); font-size: 16px; margin: 0; line-height: 1.85; }
+.pulo-box {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.12) 0%, rgba(var(--accent-rgb), 0.04) 100%);
+  border: 2px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: 16px; padding: 26px 30px; margin: 18px 0;
+  position: relative;
+}
+.pulo-box .label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); font-weight: 800; margin-bottom: 12px;
+}
+.pulo-box p { color: var(--text-0); font-size: 17px; margin: 0; line-height: 1.8; font-weight: 500; }
+.ninguem-box {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.09) 0%, rgba(139, 92, 246, 0.03) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-left: 4px solid var(--c2);
+  border-radius: 14px; padding: 26px 30px; margin: 18px 0;
+}
+.ninguem-box .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--c2); font-weight: 700; margin-bottom: 10px;
+}
+.ninguem-box p { color: var(--text-1); font-size: 15.5px; margin: 0; line-height: 1.85; }
+.insights-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 18px 0; }
+.insight-card {
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  border: 1px solid var(--border-0); border-left: 3px solid var(--c2);
+  border-radius: 12px; padding: 20px 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.insight-card .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--c2); font-weight: 700; margin-bottom: 8px;
+}
+.insight-card p { font-size: 15px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.bloom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+@media (max-width: 640px) { .bloom-grid { grid-template-columns: 1fr; } }
+.bloom-item {
+  background: var(--bg-1);
+  border: 1px solid var(--border-0); border-radius: 12px;
+  padding: 18px 20px;
+}
+.bloom-item .bloom-title {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.bloom-item .bloom-content { font-size: 14px; color: var(--text-1); line-height: 1.65; }
+.connections-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0; }
+.conn-card {
+  background: linear-gradient(135deg, rgba(59, 91, 219, 0.05) 0%, rgba(59, 91, 219, 0.02) 100%);
+  border: 1px solid rgba(59, 91, 219, 0.18);
+  border-left: 3px solid var(--c1); border-radius: 12px;
+  padding: 18px 22px;
+}
+.conn-card h4 { font-size: 12px; font-weight: 700; color: var(--c1); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+.conn-card p { font-size: 14.5px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.related-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.related-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 8px;
+  background: var(--bg-1);
+  border: 1px solid var(--border-0);
+  border-left: 3px solid var(--c0);
+  color: var(--text-0); font-size: 13px; font-weight: 600;
+  text-decoration: none; transition: all 0.2s;
+}
+.related-link:hover { background: var(--bg-2); transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.related-link .related-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.critique-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0; }
+.critique-card {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.04) 0%, rgba(239, 68, 68, 0.02) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  border-left: 3px solid var(--c3); border-radius: 12px;
+  padding: 18px 22px;
+}
+.critique-card p { font-size: 14.5px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.antithesis {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.07) 0%, rgba(249, 115, 22, 0.03) 100%);
+  border: 1px solid rgba(249, 115, 22, 0.25); border-left: 3px solid var(--c4);
+  border-radius: 12px; padding: 20px 24px; margin-top: 18px;
+}
+.antithesis .label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--c4); font-weight: 700; margin-bottom: 8px;
+}
+.antithesis p { font-size: 15px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.questions-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 18px 0; }
+.question-item {
+  background: var(--bg-1);
+  border: 1px solid var(--border-0); border-left: 3px solid var(--c1);
+  border-radius: 12px; padding: 16px 20px; font-size: 14.5px;
+  color: var(--text-1); line-height: 1.7;
+}
+.refs-list { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+.ref-item {
+  display: flex; gap: 14px; padding: 16px 18px;
+  background: var(--bg-1); border: 1px solid var(--border-0);
+  border-radius: 10px; text-decoration: none; transition: all .2s;
+}
+.ref-item:hover {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.04);
+  transform: translateX(3px);
+}
+.ref-item .ref-tag {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 4px 10px; border-radius: 5px; font-weight: 700;
+  background: rgba(var(--accent-rgb), 0.12); color: var(--accent);
+  height: fit-content; white-space: nowrap;
+}
+.ref-item .ref-body { flex: 1; min-width: 0; }
+.ref-item .ref-desc { font-size: 14px; color: var(--text-0); font-weight: 600; margin-bottom: 4px; display: block; }
+.ref-item .ref-url { font-size: 11px; color: var(--text-3); word-break: break-all; display: block; }
+.nav-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 72px; padding-top: 36px; border-top: 1px solid var(--border-0);
+  font-size: 13px; gap: 16px; flex-wrap: wrap;
+}
+.nav-link {
+  color: var(--accent); text-decoration: none; font-weight: 600;
+  transition: all 0.2s ease; max-width: 40%;
+}
+.nav-link:hover { color: var(--c2); }
+.nav-link.center {
+  padding: 8px 18px; border-radius: 8px;
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+<span class="block">Normas Sociais</span>
+<span class="sep">·</span>
+<span>Identidade e Grupos</span>
+<span class="sep">·</span>
+<span>Experimento 6 de 236</span>
+<span class="sep">·</span>
+<a href="radar-experimentos-sociais.html">← Voltar ao Radar</a>
+</div>
+<div class="hero">
+<div class="num">006</div>
+<h1>Caverna dos Ladrões (Robbers Cave)</h1>
+<p class="anchor">Identidade grupal se forma em HORAS sem diferenças reais: Os meninos não tinham contexto compartilhado, não tinham diferenças étnicas, econômicas ou ideológicas significativas.</p>
+<div class="meta">
+<span>Normas Sociais</span>
+<span>Identidade e Grupos</span>
+<span>Robustez: Clássico</span>
+</div>
+<p class="desc">Muzafer Sherif (1954) conduziu um experimento que se tornaria clássico em dinâmica de conflito grupal. No acampamento de verão de Robbers Cave, em Oklahoma,…</p>
+</div>
+<section>
+<h2>Em Linguagem Simples</h2>
+<div class="child-box">
+<div class="label">Como você explicaria para uma criança curiosa</div>
+<p>Dois grupos de meninos num acampamento começaram amigos, mas quando os adultos inventaram uma competição, viraram inimigos em dias. Depois, foram forçados a consertar juntos o caminhão de água e a amizade voltou. Inimigo não nasce pronto, é fabricado por disputa e desfeito por objetivo comum.</p>
+</div>
+</section>
+<section>
+<h2>Por Que Isso Importa</h2>
+<p>O experimento destruiu a narrativa do 'tribalism natural', provou que divisões grupais NASCEM de competição estruturada por recursos, não de diferenças inerentes entre pessoas. A reversibilidade (hostilidade diminui rapidamente quando incentivos mudam) mostra que conflito é estratégico, não emocional. Para sociedades e organizações, isso significa que guerra, polarização e conflito intergrupal…</p>
+</section>
+<section>
+<h2>O Pulo do Gato</h2>
+<div class="pulo-box">
+<div class="label">O insight que muda tudo</div>
+<p>Identidade grupal se forma em HORAS sem diferenças reais: Os meninos não tinham contexto compartilhado, não tinham diferenças étnicas, econômicas ou ideológicas significativas. Basta separação física, rótulo arbitrário (nome de ave) e atividades compartilhadas para que emerja 'nós vs eles' visceral. Em organizações, quando uma empresa…</p>
+</div>
+</section>
+<section>
+<h2>O Que Ninguém Está Falando</h2>
+<div class="ninguem-box">
+<div class="label">Crítica honesta</div>
+<p>Perry (2018) em 'The Lost Boys' revelou arquivos suprimidos mostrando que Sherif conduziu DOIS experimentos anteriores (1949 e 1953) que fracassaram, no primeiro, meninos descobriram a manipulação e recusaram-se a brigar; no segundo, conflito escalou descontrolavelmente e Sherif perdeu o controle. Robbers Cave foi a terceira tentativa com protocolo ajustado. Pesquisadores também manipularam ativamente a hostilidade através de provocações planejadas e retorno enviesado. Além disso, a competição por prêmios materiais tangíveis (canivetes) não reflete conflito real onde recursos são abstratos. Estudos posteriores de Brewer e Miller (1984) mostraram que contato intergrupal positivo PODE reduzir conflito sem necessidade de metas superordenadas, desde que haja igualdade de status e apoio institucional. A 'receita mágica' de Sherif (apenas objetivos comuns) é mais limitada do que popularizado.</p>
+</div>
+</section>
+<section>
+<h2>Dois Outros Insights Centrais</h2>
+<div class="insights-grid">
+<div class="insight-card">
+<div class="label">Insight Complementar</div>
+<p>Contato social simples NÃO funciona: Quando os grupos apenas se encontravam sem objetivo cooperativo, hostilidade persistia ou piorava. Sherif testou: 'vamos assistir um filme junto?' Não funcionou. 'Vamos compartilhar uma refeição?' Piorou, comida foi usada como arma simbólica. APENAS quando havia tarefa interdependente (precisavam um do outro para sucesso) é que hostilidade diminuía. Em organizações, reuniões de integração, happy hours e integração de equipe SEM objetivo claro geralmente pioram dinâmica, parecem manipuladoras. Efetivo: projeto real (hackathon inter-departamental, resposta a crise, cliente compartilhado) onde sucesso depende de ambos os grupos.</p>
+</div>
+<div class="insight-card">
+<div class="label">Insight Complementar</div>
+<p>Integração genuína requer INTERDEPENDÊNCIA, não apenas exposição: Ao final, meninos voluntariamente se sentaram juntos, compartilharam comida, ajudaram uns aos outros, integração genuína, não performática. Isso só aconteceu porque objetivos compartilhados criariam mútuo benefício permanente. Em organizações, 'integrações forçadas' (treinamentos de diversidade mandatórios, rituais corporativos) geralmente aumentam ressentimento. Integração duradoura requer redesign estrutural: OKRs compartilhados (sucesso de um dep depende do outro), processos que exigem colaboração (code review, design review), métricas que incentivam cooperação (não competição entre times).</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Taxonomia de Bloom Aplicada</h2>
+<div class="bloom-grid">
+<div class="bloom-item"><div class="bloom-title">1. Lembrar</div><div class="bloom-content">Em uma frase, quem conduziu <strong>Caverna dos Ladrões (Robbers Cave)</strong>, quando aconteceu e qual era a pergunta central?</div></div>
+<div class="bloom-item"><div class="bloom-title">2. Entender</div><div class="bloom-content">Explique com suas palavras por que o resultado de <strong>Caverna dos Ladrões (Robbers Cave)</strong> contraria o senso comum sobre identidade e grupos.</div></div>
+<div class="bloom-item"><div class="bloom-title">3. Aplicar</div><div class="bloom-content">Aponte uma situação da sua rotina onde a dinâmica de <strong>Caverna dos Ladrões (Robbers Cave)</strong> está operando agora, sem ninguém nomear.</div></div>
+<div class="bloom-item"><div class="bloom-title">4. Analisar</div><div class="bloom-content">Liste três variáveis do desenho original. O que aconteceria com o resultado se você alterasse cada uma delas?</div></div>
+<div class="bloom-item"><div class="bloom-title">5. Avaliar</div><div class="bloom-content">As críticas ao estudo enfraquecem o insight prático? Em que contextos o efeito ainda se mantém de pé?</div></div>
+<div class="bloom-item"><div class="bloom-title">6. Criar</div><div class="bloom-content">Desenhe uma intervenção concreta (ritual, política, ambiente) que neutralize o efeito de <strong>Caverna dos Ladrões (Robbers Cave)</strong> no seu time. Como você saberia que funcionou?</div></div>
+</div>
+</section>
+<section>
+<h2>Conexões Sistêmicas</h2>
+<div class="connections-grid">
+<div class="conn-card"><h4>Organizacionais</h4><p>Estruturas matriciais (onde um funcionário tem dois chefes) criam dinâmica Robbers Cave deliberadamente, competição entre linhas funcionais vs linhas de produto. Google, Amazon e Spotify variam em como resolvem: Google usa 'OKRs company-wide' que forçam alinhamento; Amazon mantém separação deliberada ('two-pizza teams' isoladas) com APIs como interface; Spotify integra através de 'missions' transversais. Em fusões/aquisições, exatamente Robbers Cave, duas culturas tribal, competição por poder, recursos. Integrações bem-sucedidas (Microsoft-LinkedIn) usaram metas compartilhadas (integração sincera em produto) vs fracassadas (Qualtrics-SAP) que permitiram silos competitivos.</p></div>
+<div class="conn-card"><h4>Sociais</h4><p>Polarização política em democracias segue padrão Robbers Cave, quando mídia, algoritmos e geografia criam SEPARAÇÃO entre grupos políticos, ideologia tribala rapidamente. Recontato (contato inter-partidário genuíno) em contextos de vulnerabilidade compartilhada (desastre natural, ameaça externa) reduz polarização temporariamente.</p></div>
+<div class="conn-card"><h4>Sistêmicas</h4><p>O comportamento grupal é um loop de retorno: separação + competição → hostilidade → mais separação (tribalismo) → mais competição. O loop amplifica exponencialmente. Quebrar exige perturbação estrutural (metas superordenadas) que redesenha incentivos.</p></div>
+</div>
+<h3 style="font-size:14px;color:var(--text-2);margin:20px 0 10px;font-weight:600;">Experimentos Relacionados</h3>
+<div class="related-grid">
+<a class="related-link" href="es-047-identidade-social-tajfel.html"><span class="related-dot" style="background:#ef4444"></span>Identidade Social (Tajfel)</a>
+<a class="related-link" href="es-005-olhos-azuis-olhos-castanhos.html"><span class="related-dot" style="background:#f97316"></span>Olhos Azuis / Olhos Castanhos</a>
+<a class="related-link" href="es-079-homogeneidade-do-exogrupo.html"><span class="related-dot" style="background:#f97316"></span>Homogeneidade do Exogrupo</a>
+<a class="related-link" href="es-095-dilema-do-prisioneiro-nash-axelrod.html"><span class="related-dot" style="background:#3b82f6"></span>Dilema do Prisioneiro (Nash/Axelrod)</a>
+</div>
+</section>
+<section>
+<h2>Críticas e Antítese</h2>
+<div class="critique-grid">
+<div class="critique-card"><p>Reparação historiográfica: Perry.</p></div>
+<div class="critique-card"><p>mostrou que Sherif suprimiu dois experimentos anteriores falhados. Robbers Cave foi terceira tentativa, não replicação independente.</p></div>
+<div class="critique-card"><p>Manipulação ativa: pesquisadores não apenas observaram mas provocaram ativamente hostilidade, não emergiu 'naturalmente'.</p></div>
+<div class="critique-card"><p>Amostra homogênea: 22 meninos brancos de classe média de Oklahoma, zero representação étnica, de gênero ou econômica.</p></div>
+<div class="critique-card"><p>Prêmios materiais tangíveis: canivetes e troféus não refletem competição por recursos reais (segurança, status, poder).</p></div>
+<div class="critique-card"><p>Brewer e Miller.</p></div>
+</div>
+<div class="antithesis"><div class="label">Contra-argumento Principal</div><p>O mecanismo de redução de conflito (objetivos superordenados) é menos universal e mais contexto-dependente do que Sherif generalizou.</p></div>
+</section>
+<section>
+<h2>Perguntas Para Pensar Fora da Caixa</h2>
+<div class="questions-grid">
+<div class="question-item">Se você reencenasse <strong>Caverna dos Ladrões (Robbers Cave)</strong> na sua empresa hoje, o resultado seria parecido? O que do seu contexto mudaria o efeito?</div>
+<div class="question-item">Qual parte deste fenômeno você já viu acontecer sem ninguém nomear? Onde a dinâmica estava rodando em silêncio?</div>
+<div class="question-item">Se os participantes soubessem que estavam sendo estudados, o efeito desapareceria? Isso enfraquece ou reforça o insight?</div>
+<div class="question-item">Quem ganha quando a lição de <strong>Caverna dos Ladrões (Robbers Cave)</strong> é esquecida? Que instituições preferem fingir que isso não se aplica a elas?</div>
+<div class="question-item">Qual seria a versão contrária do experimento, um desenho onde o efeito não aconteceria? O que esse contexto nos ensina sobre liberdade?</div>
+</div>
+</section>
+<section>
+<h2>Fontes e Próximos Passos</h2>
+<div class="refs-list">
+<a class="ref-item" href="https://psycnet.apa.org/record/2011-15889-000" rel="noopener" target="_blank"><span class="ref-tag">Artigo Original</span><span class="ref-body"><span class="ref-desc">Publicação seminal do experimento</span><span class="ref-url">https://psycnet.apa.org/record/2011-15889-000</span></span></a>
+<a class="ref-item" href="https://archive.org/details/intergroupconfli00univ" rel="noopener" target="_blank"><span class="ref-tag">PDF Free</span><span class="ref-body"><span class="ref-desc">PDF gratuito (archive_org): Caverna dos Ladrões (Robbers Cave)</span><span class="ref-url">https://archive.org/details/intergroupconfli00univ</span></span></a>
+
+
+
+    <a class="ref-item" href="https://www.youtube.com/watch?v=8PRuxMprSDQ" rel="noopener" target="_blank"><span class="ref-tag">Vídeo Original</span><span class="ref-body"><span class="ref-desc">5 Minute History Lesson, Episode 3: Robbers Cave — Cummings Center for the History of Psychology</span><span class="ref-url">https://www.youtube.com/watch?v=8PRuxMprSDQ</span></span></a>
+    <a class="ref-item" href="https://www.youtube.com/watch?v=9W0Txe-bhFE" rel="noopener" target="_blank"><span class="ref-tag">Explainer / Aula</span><span class="ref-body"><span class="ref-desc">Robbers Cave Experiment: Unmasking the Roots of Tribal Conflicts — Sprouts</span><span class="ref-url">https://www.youtube.com/watch?v=9W0Txe-bhFE</span></span></a>
+    <a class="ref-item" href="https://www.youtube.com/watch?v=7P0iP2Zm6a4" rel="noopener" target="_blank"><span class="ref-tag">Explainer / Aula</span><span class="ref-body"><span class="ref-desc">Prejudice and Discrimination: Crash Course Psychology #39 — CrashCourse</span><span class="ref-url">https://www.youtube.com/watch?v=7P0iP2Zm6a4</span></span></a></div>
+<div class="nav-footer">
+<a class="nav-link" href="es-005-olhos-azuis-olhos-castanhos.html">← Olhos Azuis / Olhos Castanhos</a>
+<a class="nav-link center" href="radar-experimentos-sociais.html">◉ Radar</a>
+<a class="nav-link" href="es-007-gorila-invisivel.html" style="text-align:right">Gorila Invisível →</a>
+</div>
+</section>
+</div>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ES-165 · Curiosidade · Radar de Experimentos Sociais</title>
+<style>
+:root {
+  --bg-0: #ffffff;
+  --bg-1: #f7f7f9;
+  --bg-2: #eeeef2;
+  --bg-3: #e4e4ea;
+  --accent: #f59e0b;
+  --accent-rgb: 245,158,11;
+  --text-0: #1a1a2e;
+  --text-1: #2d2d44;
+  --text-2: #4a4a62;
+  --text-3: #6e6e88;
+  --border-0: #e0e0e8;
+  --c0: #f59e0b;
+  --c1: #3b5bdb;
+  --c2: #8b5cf6;
+  --c3: #ef4444;
+  --c4: #f97316;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+.page { max-width: 920px; margin: 0 auto; padding: 48px 28px 100px; }
+.topbar {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 36px;
+  font-size: 11px; color: var(--text-3); text-transform: uppercase;
+  letter-spacing: 0.12em; font-weight: 600; flex-wrap: wrap;
+}
+.topbar .block {
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent); padding: 4px 12px; border-radius: 20px; font-weight: 700;
+}
+.topbar .sep { color: var(--border-0); margin: 0 4px; }
+.topbar a { color: var(--text-3); text-decoration: none; transition: color .2s; }
+.topbar a:hover { color: var(--accent); }
+.hero { margin-bottom: 48px; }
+.hero .num {
+  font-size: 84px; font-weight: 900; color: rgba(var(--accent-rgb), 0.1);
+  line-height: 1; margin-bottom: -20px; letter-spacing: -3px;
+}
+.hero h1 {
+  font-size: 44px; font-weight: 800; color: var(--text-0);
+  margin-bottom: 14px; letter-spacing: -0.5px; line-height: 1.15;
+}
+.hero .anchor {
+  font-size: 18px; color: var(--text-1); font-style: italic;
+  border-left: 3px solid var(--accent); padding-left: 18px; margin-bottom: 22px;
+  max-width: 700px; line-height: 1.6;
+}
+.hero .meta {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  font-size: 11px; color: var(--text-3); margin-bottom: 20px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.hero .meta span {
+  background: var(--bg-2); padding: 5px 12px;
+  border-radius: 8px; border: 1px solid var(--border-0); font-weight: 600;
+}
+.hero .desc { font-size: 16px; color: var(--text-1); max-width: 720px; line-height: 1.8; }
+section { margin-bottom: 56px; }
+section h2 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); margin-bottom: 22px;
+  display: flex; align-items: center; gap: 12px; font-weight: 700;
+}
+section h2::before {
+  content: ''; width: 28px; height: 2px;
+  background: var(--accent); border-radius: 1px;
+}
+p {
+  font-size: 16px; color: var(--text-1); margin-bottom: 16px;
+  max-width: 720px; line-height: 1.8;
+}
+p strong { color: var(--text-0); font-weight: 700; }
+.child-box {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08) 0%, rgba(var(--accent-rgb), 0.03) 100%);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px; padding: 24px 28px; margin: 18px 0;
+}
+.child-box .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--accent); font-weight: 700; margin-bottom: 10px;
+}
+.child-box p { color: var(--text-1); font-size: 16px; margin: 0; line-height: 1.85; }
+.pulo-box {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.12) 0%, rgba(var(--accent-rgb), 0.04) 100%);
+  border: 2px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: 16px; padding: 26px 30px; margin: 18px 0;
+  position: relative;
+}
+.pulo-box .label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); font-weight: 800; margin-bottom: 12px;
+}
+.pulo-box p { color: var(--text-0); font-size: 17px; margin: 0; line-height: 1.8; font-weight: 500; }
+.ninguem-box {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.09) 0%, rgba(139, 92, 246, 0.03) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-left: 4px solid var(--c2);
+  border-radius: 14px; padding: 26px 30px; margin: 18px 0;
+}
+.ninguem-box .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--c2); font-weight: 700; margin-bottom: 10px;
+}
+.ninguem-box p { color: var(--text-1); font-size: 15.5px; margin: 0; line-height: 1.85; }
+.insights-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 18px 0; }
+.insight-card {
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  border: 1px solid var(--border-0); border-left: 3px solid var(--c2);
+  border-radius: 12px; padding: 20px 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.insight-card .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--c2); font-weight: 700; margin-bottom: 8px;
+}
+.insight-card p { font-size: 15px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.bloom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+@media (max-width: 640px) { .bloom-grid { grid-template-columns: 1fr; } }
+.bloom-item {
+  background: var(--bg-1);
+  border: 1px solid var(--border-0); border-radius: 12px;
+  padding: 18px 20px;
+}
+.bloom-item .bloom-title {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.bloom-item .bloom-content { font-size: 14px; color: var(--text-1); line-height: 1.65; }
+.connections-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0; }
+.conn-card {
+  background: linear-gradient(135deg, rgba(59, 91, 219, 0.05) 0%, rgba(59, 91, 219, 0.02) 100%);
+  border: 1px solid rgba(59, 91, 219, 0.18);
+  border-left: 3px solid var(--c1); border-radius: 12px;
+  padding: 18px 22px;
+}
+.conn-card h4 { font-size: 12px; font-weight: 700; color: var(--c1); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+.conn-card p { font-size: 14.5px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.related-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.related-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 8px;
+  background: var(--bg-1);
+  border: 1px solid var(--border-0);
+  border-left: 3px solid var(--c0);
+  color: var(--text-0); font-size: 13px; font-weight: 600;
+  text-decoration: none; transition: all 0.2s;
+}
+.related-link:hover { background: var(--bg-2); transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.related-link .related-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.critique-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0; }
+.critique-card {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.04) 0%, rgba(239, 68, 68, 0.02) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  border-left: 3px solid var(--c3); border-radius: 12px;
+  padding: 18px 22px;
+}
+.critique-card p { font-size: 14.5px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.antithesis {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.07) 0%, rgba(249, 115, 22, 0.03) 100%);
+  border: 1px solid rgba(249, 115, 22, 0.25); border-left: 3px solid var(--c4);
+  border-radius: 12px; padding: 20px 24px; margin-top: 18px;
+}
+.antithesis .label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--c4); font-weight: 700; margin-bottom: 8px;
+}
+.antithesis p { font-size: 15px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.questions-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 18px 0; }
+.question-item {
+  background: var(--bg-1);
+  border: 1px solid var(--border-0); border-left: 3px solid var(--c1);
+  border-radius: 12px; padding: 16px 20px; font-size: 14.5px;
+  color: var(--text-1); line-height: 1.7;
+}
+.refs-list { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+.ref-item {
+  display: flex; gap: 14px; padding: 16px 18px;
+  background: var(--bg-1); border: 1px solid var(--border-0);
+  border-radius: 10px; text-decoration: none; transition: all .2s;
+}
+.ref-item:hover {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.04);
+  transform: translateX(3px);
+}
+.ref-item .ref-tag {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 4px 10px; border-radius: 5px; font-weight: 700;
+  background: rgba(var(--accent-rgb), 0.12); color: var(--accent);
+  height: fit-content; white-space: nowrap;
+}
+.ref-item .ref-body { flex: 1; min-width: 0; }
+.ref-item .ref-desc { font-size: 14px; color: var(--text-0); font-weight: 600; margin-bottom: 4px; display: block; }
+.ref-item .ref-url { font-size: 11px; color: var(--text-3); word-break: break-all; display: block; }
+.nav-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 72px; padding-top: 36px; border-top: 1px solid var(--border-0);
+  font-size: 13px; gap: 16px; flex-wrap: wrap;
+}
+.nav-link {
+  color: var(--accent); text-decoration: none; font-weight: 600;
+  transition: all 0.2s ease; max-width: 40%;
+}
+.nav-link:hover { color: var(--c2); }
+.nav-link.center {
+  padding: 8px 18px; border-radius: 8px;
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+<span class="block">Construção de Hábitos</span>
+<span class="sep">·</span>
+<span>Construção de Hábitos</span>
+<span class="sep">·</span>
+<span>Experimento 165 de 236</span>
+<span class="sep">·</span>
+<a href="radar-experimentos-sociais.html">← Voltar ao Radar</a>
+</div>
+<div class="hero">
+<div class="num">165</div>
+<h1>Curiosidade</h1>
+<p class="anchor">Sentimos que estamos perdendo informação e buscamos a história completa.</p>
+<div class="meta">
+<span>Construção de Hábitos</span>
+<span>Construção de Hábitos</span>
+<span>Robustez: Estabelecido</span>
+</div>
+<p class="desc">Buscamos preencher lacunas quando falta informação, completando a narrativa. Nossa mente procura coerência e entendimento. Isso nos leva a investigar e aprender mais sobre tópicos incompletos.</p>
+</div>
+<section>
+<h2>Em Linguagem Simples</h2>
+<div class="child-box">
+<div class="label">Como você explicaria para uma criança curiosa</div>
+<p>Quando falta informação, o cérebro preenche os buracos. Se alguém não termina uma história, você inventa o fim. A mente odeia vazio e sempre tenta completá-lo.</p>
+</div>
+</section>
+<section>
+<h2>Por Que Isso Importa</h2>
+<p>Sentimos que estamos perdendo informação e buscamos a história completa. Compramos revistas sobre um tema específico para preencher lacunas de conhecimento percebidas.</p>
+</section>
+<section>
+<h2>O Pulo do Gato</h2>
+<div class="pulo-box">
+<div class="label">O insight que muda tudo</div>
+<p>Sentimos que estamos perdendo informação e buscamos a história completa.</p>
+</div>
+</section>
+<section>
+<h2>O Que Ninguém Está Falando</h2>
+<div class="ninguem-box">
+<div class="label">Crítica honesta</div>
+<p>Sem crítica adicional documentada.</p>
+</div>
+</section>
+<section>
+<h2>Dois Outros Insights Centrais</h2>
+<div class="insights-grid">
+<div class="insight-card">
+<div class="label">Insight Complementar</div>
+<p>Compramos revistas sobre um tema específico para preencher lacunas de conhecimento percebidas.</p>
+</div>
+<div class="insight-card">
+<div class="label">Insight Complementar</div>
+<p>Promover a exploração de novas técnicas e ferramentas que possam melhorar a eficiência e a qualidade do projeto.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Taxonomia de Bloom Aplicada</h2>
+<div class="bloom-grid">
+<div class="bloom-item"><div class="bloom-title">1. Lembrar</div><div class="bloom-content">Em uma frase, quem conduziu <strong>Curiosidade</strong>, quando aconteceu e qual era a pergunta central?</div></div>
+<div class="bloom-item"><div class="bloom-title">2. Entender</div><div class="bloom-content">Explique com suas palavras por que o resultado de <strong>Curiosidade</strong> contraria o senso comum sobre construção de hábitos.</div></div>
+<div class="bloom-item"><div class="bloom-title">3. Aplicar</div><div class="bloom-content">Aponte uma situação da sua rotina onde a dinâmica de <strong>Curiosidade</strong> está operando agora, sem ninguém nomear.</div></div>
+<div class="bloom-item"><div class="bloom-title">4. Analisar</div><div class="bloom-content">Liste três variáveis do desenho original. O que aconteceria com o resultado se você alterasse cada uma delas?</div></div>
+<div class="bloom-item"><div class="bloom-title">5. Avaliar</div><div class="bloom-content">As críticas ao estudo enfraquecem o insight prático? Em que contextos o efeito ainda se mantém de pé?</div></div>
+<div class="bloom-item"><div class="bloom-title">6. Criar</div><div class="bloom-content">Desenhe uma intervenção concreta (ritual, política, ambiente) que neutralize o efeito de <strong>Curiosidade</strong> no seu time. Como você saberia que funcionou?</div></div>
+</div>
+</section>
+<section>
+<h2>Conexões Sistêmicas</h2>
+<div class="connections-grid">
+<div class="conn-card"><h4>Conexões</h4><p>Sem conexões documentadas.</p></div>
+</div>
+<h3 style="font-size:14px;color:var(--text-2);margin:20px 0 10px;font-weight:600;">Experimentos Relacionados</h3>
+<div class="related-grid">
+<a class="related-link" href="es-198-saliencia.html"><span class="related-dot" style="background:#ef4444"></span>Saliência</a>
+<a class="related-link" href="es-202-surpresa.html"><span class="related-dot" style="background:#ef4444"></span>Surpresa</a>
+<a class="related-link" href="es-173-geracao.html"><span class="related-dot" style="background:#f59e0b"></span>Geração</a>
+<a class="related-link" href="es-046-priming-bargh.html"><span class="related-dot" style="background:#ef4444"></span>Priming (Bargh)</a>
+</div>
+</section>
+<section>
+<h2>Críticas e Antítese</h2>
+<div class="critique-grid">
+<div class="critique-card"><p>Sem críticas documentadas.</p></div>
+</div>
+</section>
+<section>
+<h2>Perguntas Para Pensar Fora da Caixa</h2>
+<div class="questions-grid">
+<div class="question-item">Se você reencenasse <strong>Curiosidade</strong> na sua empresa hoje, o resultado seria parecido? O que do seu contexto mudaria o efeito?</div>
+<div class="question-item">Qual parte deste fenômeno você já viu acontecer sem ninguém nomear? Onde a dinâmica estava rodando em silêncio?</div>
+<div class="question-item">Se os participantes soubessem que estavam sendo estudados, o efeito desapareceria? Isso enfraquece ou reforça o insight?</div>
+<div class="question-item">Quem ganha quando a lição de <strong>Curiosidade</strong> é esquecida? Que instituições preferem fingir que isso não se aplica a elas?</div>
+<div class="question-item">Qual seria a versão contrária do experimento, um desenho onde o efeito não aconteceria? O que esse contexto nos ensina sobre liberdade?</div>
+</div>
+</section>
+<section>
+<h2>Fontes e Próximos Passos</h2>
+<div class="refs-list">
+<a class="ref-item" href='"Shopping under the influence of curiosity: How retailers use mystery to drive purchase motivation" - Krista M. Hill (2016)' rel="noopener" target="_blank"><span class="ref-tag">Artigo Original</span><span class="ref-body"><span class="ref-desc">Publicação seminal do experimento</span><span class="ref-url">"Shopping under the influence of curiosity: How retailers use mystery to drive purchase motivation" - Krista M. Hill (2016)</span></span></a>
+<a class="ref-item" href="https://vc.bridgew.edu/management_fac/32/" rel="noopener" target="_blank"><span class="ref-tag">PDF Free</span><span class="ref-body"><span class="ref-desc">PDF gratuito (autor_uni): Curiosidade</span><span class="ref-url">https://vc.bridgew.edu/management_fac/32/</span></span></a>
+
+    <a class="ref-item" href="https://www.youtube.com/watch?v=MR48Zb9mvFE" rel="noopener" target="_blank"><span class="ref-tag">Explainer / Aula</span><span class="ref-body"><span class="ref-desc">mind the information gap — jmonday1350</span><span class="ref-url">https://www.youtube.com/watch?v=MR48Zb9mvFE</span></span></a></div>
+<div class="nav-footer">
+<a class="nav-link" href="es-164-contexto.html">← Contexto</a>
+<a class="nav-link center" href="radar-experimentos-sociais.html">◉ Radar</a>
+<a class="nav-link" href="es-166-diabolico.html" style="text-align:right">Diabólico →</a>
+</div>
+</section>
+</div>
+</body>
+</html>

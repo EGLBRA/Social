@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ES-009 · Profecia Autorrealizável (Pigmaleão) · Radar de Experimentos Sociais</title>
+<style>
+:root {
+  --bg-0: #ffffff;
+  --bg-1: #f7f7f9;
+  --bg-2: #eeeef2;
+  --bg-3: #e4e4ea;
+  --accent: #ef4444;
+  --accent-rgb: 239,68,68;
+  --text-0: #1a1a2e;
+  --text-1: #2d2d44;
+  --text-2: #4a4a62;
+  --text-3: #6e6e88;
+  --border-0: #e0e0e8;
+  --c0: #ef4444;
+  --c1: #3b5bdb;
+  --c2: #8b5cf6;
+  --c3: #ef4444;
+  --c4: #f97316;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+.page { max-width: 920px; margin: 0 auto; padding: 48px 28px 100px; }
+.topbar {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 36px;
+  font-size: 11px; color: var(--text-3); text-transform: uppercase;
+  letter-spacing: 0.12em; font-weight: 600; flex-wrap: wrap;
+}
+.topbar .block {
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent); padding: 4px 12px; border-radius: 20px; font-weight: 700;
+}
+.topbar .sep { color: var(--border-0); margin: 0 4px; }
+.topbar a { color: var(--text-3); text-decoration: none; transition: color .2s; }
+.topbar a:hover { color: var(--accent); }
+.hero { margin-bottom: 48px; }
+.hero .num {
+  font-size: 84px; font-weight: 900; color: rgba(var(--accent-rgb), 0.1);
+  line-height: 1; margin-bottom: -20px; letter-spacing: -3px;
+}
+.hero h1 {
+  font-size: 44px; font-weight: 800; color: var(--text-0);
+  margin-bottom: 14px; letter-spacing: -0.5px; line-height: 1.15;
+}
+.hero .anchor {
+  font-size: 18px; color: var(--text-1); font-style: italic;
+  border-left: 3px solid var(--accent); padding-left: 18px; margin-bottom: 22px;
+  max-width: 700px; line-height: 1.6;
+}
+.hero .meta {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  font-size: 11px; color: var(--text-3); margin-bottom: 20px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.hero .meta span {
+  background: var(--bg-2); padding: 5px 12px;
+  border-radius: 8px; border: 1px solid var(--border-0); font-weight: 600;
+}
+.hero .desc { font-size: 16px; color: var(--text-1); max-width: 720px; line-height: 1.8; }
+section { margin-bottom: 56px; }
+section h2 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); margin-bottom: 22px;
+  display: flex; align-items: center; gap: 12px; font-weight: 700;
+}
+section h2::before {
+  content: ''; width: 28px; height: 2px;
+  background: var(--accent); border-radius: 1px;
+}
+p {
+  font-size: 16px; color: var(--text-1); margin-bottom: 16px;
+  max-width: 720px; line-height: 1.8;
+}
+p strong { color: var(--text-0); font-weight: 700; }
+.child-box {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08) 0%, rgba(var(--accent-rgb), 0.03) 100%);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px; padding: 24px 28px; margin: 18px 0;
+}
+.child-box .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--accent); font-weight: 700; margin-bottom: 10px;
+}
+.child-box p { color: var(--text-1); font-size: 16px; margin: 0; line-height: 1.85; }
+.pulo-box {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.12) 0%, rgba(var(--accent-rgb), 0.04) 100%);
+  border: 2px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: 16px; padding: 26px 30px; margin: 18px 0;
+  position: relative;
+}
+.pulo-box .label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); font-weight: 800; margin-bottom: 12px;
+}
+.pulo-box p { color: var(--text-0); font-size: 17px; margin: 0; line-height: 1.8; font-weight: 500; }
+.ninguem-box {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.09) 0%, rgba(139, 92, 246, 0.03) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-left: 4px solid var(--c2);
+  border-radius: 14px; padding: 26px 30px; margin: 18px 0;
+}
+.ninguem-box .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--c2); font-weight: 700; margin-bottom: 10px;
+}
+.ninguem-box p { color: var(--text-1); font-size: 15.5px; margin: 0; line-height: 1.85; }
+.insights-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 18px 0; }
+.insight-card {
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  border: 1px solid var(--border-0); border-left: 3px solid var(--c2);
+  border-radius: 12px; padding: 20px 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.insight-card .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--c2); font-weight: 700; margin-bottom: 8px;
+}
+.insight-card p { font-size: 15px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.bloom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+@media (max-width: 640px) { .bloom-grid { grid-template-columns: 1fr; } }
+.bloom-item {
+  background: var(--bg-1);
+  border: 1px solid var(--border-0); border-radius: 12px;
+  padding: 18px 20px;
+}
+.bloom-item .bloom-title {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.bloom-item .bloom-content { font-size: 14px; color: var(--text-1); line-height: 1.65; }
+.connections-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0; }
+.conn-card {
+  background: linear-gradient(135deg, rgba(59, 91, 219, 0.05) 0%, rgba(59, 91, 219, 0.02) 100%);
+  border: 1px solid rgba(59, 91, 219, 0.18);
+  border-left: 3px solid var(--c1); border-radius: 12px;
+  padding: 18px 22px;
+}
+.conn-card h4 { font-size: 12px; font-weight: 700; color: var(--c1); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+.conn-card p { font-size: 14.5px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.related-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.related-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 8px;
+  background: var(--bg-1);
+  border: 1px solid var(--border-0);
+  border-left: 3px solid var(--c0);
+  color: var(--text-0); font-size: 13px; font-weight: 600;
+  text-decoration: none; transition: all 0.2s;
+}
+.related-link:hover { background: var(--bg-2); transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.related-link .related-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.critique-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0; }
+.critique-card {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.04) 0%, rgba(239, 68, 68, 0.02) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  border-left: 3px solid var(--c3); border-radius: 12px;
+  padding: 18px 22px;
+}
+.critique-card p { font-size: 14.5px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.antithesis {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.07) 0%, rgba(249, 115, 22, 0.03) 100%);
+  border: 1px solid rgba(249, 115, 22, 0.25); border-left: 3px solid var(--c4);
+  border-radius: 12px; padding: 20px 24px; margin-top: 18px;
+}
+.antithesis .label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--c4); font-weight: 700; margin-bottom: 8px;
+}
+.antithesis p { font-size: 15px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.questions-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 18px 0; }
+.question-item {
+  background: var(--bg-1);
+  border: 1px solid var(--border-0); border-left: 3px solid var(--c1);
+  border-radius: 12px; padding: 16px 20px; font-size: 14.5px;
+  color: var(--text-1); line-height: 1.7;
+}
+.refs-list { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+.ref-item {
+  display: flex; gap: 14px; padding: 16px 18px;
+  background: var(--bg-1); border: 1px solid var(--border-0);
+  border-radius: 10px; text-decoration: none; transition: all .2s;
+}
+.ref-item:hover {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.04);
+  transform: translateX(3px);
+}
+.ref-item .ref-tag {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 4px 10px; border-radius: 5px; font-weight: 700;
+  background: rgba(var(--accent-rgb), 0.12); color: var(--accent);
+  height: fit-content; white-space: nowrap;
+}
+.ref-item .ref-body { flex: 1; min-width: 0; }
+.ref-item .ref-desc { font-size: 14px; color: var(--text-0); font-weight: 600; margin-bottom: 4px; display: block; }
+.ref-item .ref-url { font-size: 11px; color: var(--text-3); word-break: break-all; display: block; }
+.nav-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 72px; padding-top: 36px; border-top: 1px solid var(--border-0);
+  font-size: 13px; gap: 16px; flex-wrap: wrap;
+}
+.nav-link {
+  color: var(--accent); text-decoration: none; font-weight: 600;
+  transition: all 0.2s ease; max-width: 40%;
+}
+.nav-link:hover { color: var(--c2); }
+.nav-link.center {
+  padding: 8px 18px; border-radius: 8px;
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+<span class="block">Manipulação das Emoções</span>
+<span class="sep">·</span>
+<span>Expectativas e Contexto</span>
+<span class="sep">·</span>
+<span>Experimento 9 de 236</span>
+<span class="sep">·</span>
+<a href="radar-experimentos-sociais.html">← Voltar ao Radar</a>
+</div>
+<div class="hero">
+<div class="num">009</div>
+<h1>Profecia Autorrealizável (Pigmaleão)</h1>
+<p class="anchor">Expectativa opera através de comportamento, não de pensamento mágico: Rosenthal mediu mudanças em trat comportamental.</p>
+<div class="meta">
+<span>Manipulação das Emoções</span>
+<span>Expectativas e Contexto</span>
+<span>Robustez: Estabelecido</span>
+</div>
+<p class="desc">Robert Rosenthal e Lenore Jacobson (1968) conduziram experimento em escola primária que revolucionou pensamento sobre expectativa. Disseram a professores que…</p>
+</div>
+<section>
+<h2>Em Linguagem Simples</h2>
+<div class="child-box">
+<div class="label">Como você explicaria para uma criança curiosa</div>
+<p>A professora recebeu uma lista falsa de alunos supostamente geniais e, sem querer, tratou eles melhor. No fim do ano, esses alunos realmente aprenderam mais. A gente vira aquilo que os outros esperam. Expectativa vira tratamento, tratamento vira desempenho, desempenho vira destino.</p>
+</div>
+</section>
+<section>
+<h2>Por Que Isso Importa</h2>
+<p>O experimento prova que expectativa NÃO é apenas crença privada, é informação que se comporta (direcionando atenção, investimento, retorno). Expectativa baixa cria profecia de fracasso; expectativa alta cria profecia de sucesso. A cadeia causal é clara: expectativa → comportamento diferenciado (tempo de resposta, retorno positivo, confiança) → resultado diferente → confirmação de expectativa.…</p>
+</section>
+<section>
+<h2>O Pulo do Gato</h2>
+<div class="pulo-box">
+<div class="label">O insight que muda tudo</div>
+<p>Expectativa opera através de comportamento, não de pensamento mágico: Rosenthal mediu mudanças em trat comportamental. Não é que 'pensar bem' causa melhora mágica. É que expectativa muda como você interage, quanto tempo você espera, quanto retorno positivo você dá, quanta confiança você transmite. Em organizações, integração de…</p>
+</div>
+</section>
+<section>
+<h2>O Que Ninguém Está Falando</h2>
+<div class="ninguem-box">
+<div class="label">Crítica honesta</div>
+<p>O tamanho de efeito original foi reavaliado, Raudenbush (1984) em meta-análise mostrou que efeito é menor em idades avançadas e em amostras etnicamente diversas (maior em minoritários, pode refletir deficit de expectativa baseline). Além disso, Rosenthal frequentemente é críticado por ter selecionado escolas com certos problemas de background antes de publicar, possível cherry-picking. Replicações mostram que efeito de expectativa funciona principalmente quando combinado com atuação genuína (retorno, tempo), não apenas expectativa sozinha. Se professor APENAS pensa bem do aluno mas não muda comportamento, efeito não ocorre. A história cultural do 'Pigmaleão' (Higgins: professor transforma aluna através de expectativa de refinamento) é mais poderosa que os dados, há celebração de transformação por 'crença' que os dados mais nuançados não suportam totalmente.</p>
+</div>
+</section>
+<section>
+<h2>Dois Outros Insights Centrais</h2>
+<div class="insights-grid">
+<div class="insight-card">
+<div class="label">Insight Complementar</div>
+<p>Expectativa precisa ser COMUNICADA para funcionar: Rosenthal informou professores, expectativa não era apenas privada. Se professor PENSA que aluno é bom mas não comunica (através de olhares, perguntas, tempo), efeito não ocorre. Em organizações, retorno explícito ('você é alguém que pode crescer para liderança') é mais poderoso que expectativa implícita. empresa nascente founders que DIZEM ao seu time 'Você pode vencer o incumbente 100x maior' têm empresas que funcionam diferente (correm risco maior, inovam mais rápido) que équipes onde crença é privada.</p>
+</div>
+<div class="insight-card">
+<div class="label">Insight Complementar</div>
+<p>Efeito é MAIS FORTE em grupos minoritários ou de baixa expectativa baseline: Rosenthal notou que ganho maior era em meninas e minorias étnicas, grupos com expectativa societal mais baixa. Para esses grupos, expectativa positiva de professor é 'inversão' de norma social exterior. Em organizações, mulheres em tech recebem retorno de competência menos frequente (estudos sobre avaliação de performance mostram: mulheres recebem retorno sobre 'collaborate', homens recebem sobre 'deliver'). Expectativa explícita de competência técnica tem efeito maior em mulheres precisamente porque norma social é diferente.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Taxonomia de Bloom Aplicada</h2>
+<div class="bloom-grid">
+<div class="bloom-item"><div class="bloom-title">1. Lembrar</div><div class="bloom-content">Em uma frase, quem conduziu <strong>Profecia Autorrealizável (Pigmaleão)</strong>, quando aconteceu e qual era a pergunta central?</div></div>
+<div class="bloom-item"><div class="bloom-title">2. Entender</div><div class="bloom-content">Explique com suas palavras por que o resultado de <strong>Profecia Autorrealizável (Pigmaleão)</strong> contraria o senso comum sobre expectativas e contexto.</div></div>
+<div class="bloom-item"><div class="bloom-title">3. Aplicar</div><div class="bloom-content">Aponte uma situação da sua rotina onde a dinâmica de <strong>Profecia Autorrealizável (Pigmaleão)</strong> está operando agora, sem ninguém nomear.</div></div>
+<div class="bloom-item"><div class="bloom-title">4. Analisar</div><div class="bloom-content">Liste três variáveis do desenho original. O que aconteceria com o resultado se você alterasse cada uma delas?</div></div>
+<div class="bloom-item"><div class="bloom-title">5. Avaliar</div><div class="bloom-content">As críticas ao estudo enfraquecem o insight prático? Em que contextos o efeito ainda se mantém de pé?</div></div>
+<div class="bloom-item"><div class="bloom-title">6. Criar</div><div class="bloom-content">Desenhe uma intervenção concreta (ritual, política, ambiente) que neutralize o efeito de <strong>Profecia Autorrealizável (Pigmaleão)</strong> no seu time. Como você saberia que funcionou?</div></div>
+</div>
+</section>
+<section>
+<h2>Conexões Sistêmicas</h2>
+<div class="connections-grid">
+<div class="conn-card"><h4>Organizacionais</h4><p>Hiring: entrevistadores que foram INFORMADOS que candidato é 'bom hire' interpretam mesmas respostas como mais competentes. Netflix tem prática de 'decodificar contexto de candidato' antes de entrevista (história, background), criando expectativa que muda interpretação de resposta. empresa nascente accelerators (Y Combinator) são máquinas de Pigmaleão, selecionam founders OK e através de expectativa de 'você será bem-sucedido' (acompanhamento, mentoring, rede, status), mudam taxa de sucesso. Gestão de alta performance: Gallup descobriu que em times onde manager tinha expectativa alta, retention era 25% maior. GE usava sistema de expectativa reversa (sempre demitir pior 10%) que criava Pigmaleão negativo, pessoas rotuladas como pior 10% se tornavam piores. retorno público em 1:1s: executivos que ouvem 'você tem potencial para CEO' de seu chefe comportam-se diferente nos próximos 6 meses (mais bold, risco).</p></div>
+<div class="conn-card"><h4>Sociais</h4><p>Educação: Professor que espera que aluno de minoria de baixa renda vai suceder aloca mentoring diferente, e aluno de fato sucede em taxa maior. Pesquisas de McKinsey mostram que mulheres em programa de 'high potential' levantam as mãos para projetos desafiadores 2x mais.</p></div>
+<div class="conn-card"><h4>Sistêmicas</h4><p>Expectativa é loop de retorno positivo: alta expectativa → mais investimento → mais resultado → reforça expectativa. Reverso também, baixa expectativa → menos investimento → pior resultado → confirma expectativa. Para quebrar ciclo de baixa expectativa em grupos minoritários, exige mudança de narrativa de cima para baixo.</p></div>
+</div>
+<h3 style="font-size:14px;color:var(--text-2);margin:20px 0 10px;font-weight:600;">Experimentos Relacionados</h3>
+<div class="related-grid">
+<a class="related-link" href="es-093-efeito-pigmaleao-negativo-golem.html"><span class="related-dot" style="background:#ef4444"></span>Efeito Pigmaleão Negativo (Golem)</a>
+<a class="related-link" href="es-056-efeito-hawthorne.html"><span class="related-dot" style="background:#f97316"></span>Efeito Hawthorne</a>
+<a class="related-link" href="es-005-olhos-azuis-olhos-castanhos.html"><span class="related-dot" style="background:#f97316"></span>Olhos Azuis / Olhos Castanhos</a>
+</div>
+</section>
+<section>
+<h2>Críticas e Antítese</h2>
+<div class="critique-grid">
+<div class="critique-card"><p>Raudenbush.</p></div>
+<div class="critique-card"><p>meta-análise: efeito é menor em idades avançadas (adolescentes, adultos), o experimento é principalmente sobre crianças pequenas.</p></div>
+<div class="critique-card"><p>Tamanho de efeito varia por etnografia, maior em minoritários, menor em maiorias, NENHUM em alguns estudos replicados.</p></div>
+<div class="critique-card"><p>Possível cherry-picking de escolas original.</p></div>
+<div class="critique-card"><p>Mecanismo é comportamental, não apenas cognitivo, expectativa deve ser COMUNICADA para funcionar.</p></div>
+<div class="critique-card"><p>Intervenção é minúscula (informação a professores), e-mail, conversa breve. Tamanho desse investimento vs tamanho de efeito é questionável em aplicações mais caras.</p></div>
+</div>
+<div class="antithesis"><div class="label">Contra-argumento Principal</div><p>Efeito de expectativa é real em alguns contextos (crianças pequenas, minoritários) mas não universal. Não funciona com expectativa privada sozinha; exige atuação comportamental.</p></div>
+</section>
+<section>
+<h2>Perguntas Para Pensar Fora da Caixa</h2>
+<div class="questions-grid">
+<div class="question-item">Se você reencenasse <strong>Profecia Autorrealizável (Pigmaleão)</strong> na sua empresa hoje, o resultado seria parecido? O que do seu contexto mudaria o efeito?</div>
+<div class="question-item">Qual parte deste fenômeno você já viu acontecer sem ninguém nomear? Onde a dinâmica estava rodando em silêncio?</div>
+<div class="question-item">Se os participantes soubessem que estavam sendo estudados, o efeito desapareceria? Isso enfraquece ou reforça o insight?</div>
+<div class="question-item">Quem ganha quando a lição de <strong>Profecia Autorrealizável (Pigmaleão)</strong> é esquecida? Que instituições preferem fingir que isso não se aplica a elas?</div>
+<div class="question-item">Qual seria a versão contrária do experimento, um desenho onde o efeito não aconteceria? O que esse contexto nos ensina sobre liberdade?</div>
+</div>
+</section>
+<section>
+<h2>Fontes e Próximos Passos</h2>
+<div class="refs-list">
+<a class="ref-item" href="https://pubmed.ncbi.nlm.nih.gov/5661604/" rel="noopener" target="_blank"><span class="ref-tag">Artigo Original</span><span class="ref-body"><span class="ref-desc">Publicação seminal do experimento</span><span class="ref-url">https://pubmed.ncbi.nlm.nih.gov/5661604/</span></span></a>
+<a class="ref-item" href="https://people.wku.edu/steve.groce/RosenthalJacobson-PygmalionintheClassroom.pdf" rel="noopener" target="_blank"><span class="ref-tag">PDF Free</span><span class="ref-body"><span class="ref-desc">PDF gratuito (autor_uni): Profecia Autorrealizável (Pigmaleão)</span><span class="ref-url">https://people.wku.edu/steve.groce/RosenthalJacobson-PygmalionintheClassroom.pdf</span></span></a>
+
+
+    <a class="ref-item" href="https://www.youtube.com/watch?v=R1Yl9nvXIE0" rel="noopener" target="_blank"><span class="ref-tag">Vídeo Original</span><span class="ref-body"><span class="ref-desc">The Pygmalion Effect, Growth Mindset, &amp; Learning ft. Robert Rosenthal — Trevor Ragan</span><span class="ref-url">https://www.youtube.com/watch?v=R1Yl9nvXIE0</span></span></a>
+    <a class="ref-item" href="https://www.youtube.com/watch?v=4aN5TbGW5JA" rel="noopener" target="_blank"><span class="ref-tag">Explainer / Aula</span><span class="ref-body"><span class="ref-desc">The Pygmalion Effect — Sprouts</span><span class="ref-url">https://www.youtube.com/watch?v=4aN5TbGW5JA</span></span></a></div>
+<div class="nav-footer">
+<a class="nav-link" href="es-008-experimento-rosenhan.html">← Experimento Rosenhan</a>
+<a class="nav-link center" href="radar-experimentos-sociais.html">◉ Radar</a>
+<a class="nav-link" href="es-010-violinista-no-metro-joshua-bell.html" style="text-align:right">Violinista no Metrô (Joshua Bell) →</a>
+</div>
+</section>
+</div>
+</body>
+</html>

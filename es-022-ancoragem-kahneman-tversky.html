@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ES-022 · Ancoragem (Kahneman &amp; Tversky) · Radar de Experimentos Sociais</title>
+<style>
+:root {
+  --bg-0: #ffffff;
+  --bg-1: #f7f7f9;
+  --bg-2: #eeeef2;
+  --bg-3: #e4e4ea;
+  --accent: #6366f1;
+  --accent-rgb: 99,102,241;
+  --text-0: #1a1a2e;
+  --text-1: #2d2d44;
+  --text-2: #4a4a62;
+  --text-3: #6e6e88;
+  --border-0: #e0e0e8;
+  --c0: #6366f1;
+  --c1: #3b5bdb;
+  --c2: #8b5cf6;
+  --c3: #ef4444;
+  --c4: #f97316;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+.page { max-width: 920px; margin: 0 auto; padding: 48px 28px 100px; }
+.topbar {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 36px;
+  font-size: 11px; color: var(--text-3); text-transform: uppercase;
+  letter-spacing: 0.12em; font-weight: 600; flex-wrap: wrap;
+}
+.topbar .block {
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent); padding: 4px 12px; border-radius: 20px; font-weight: 700;
+}
+.topbar .sep { color: var(--border-0); margin: 0 4px; }
+.topbar a { color: var(--text-3); text-decoration: none; transition: color .2s; }
+.topbar a:hover { color: var(--accent); }
+.hero { margin-bottom: 48px; }
+.hero .num {
+  font-size: 84px; font-weight: 900; color: rgba(var(--accent-rgb), 0.1);
+  line-height: 1; margin-bottom: -20px; letter-spacing: -3px;
+}
+.hero h1 {
+  font-size: 44px; font-weight: 800; color: var(--text-0);
+  margin-bottom: 14px; letter-spacing: -0.5px; line-height: 1.15;
+}
+.hero .anchor {
+  font-size: 18px; color: var(--text-1); font-style: italic;
+  border-left: 3px solid var(--accent); padding-left: 18px; margin-bottom: 22px;
+  max-width: 700px; line-height: 1.6;
+}
+.hero .meta {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  font-size: 11px; color: var(--text-3); margin-bottom: 20px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.hero .meta span {
+  background: var(--bg-2); padding: 5px 12px;
+  border-radius: 8px; border: 1px solid var(--border-0); font-weight: 600;
+}
+.hero .desc { font-size: 16px; color: var(--text-1); max-width: 720px; line-height: 1.8; }
+section { margin-bottom: 56px; }
+section h2 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); margin-bottom: 22px;
+  display: flex; align-items: center; gap: 12px; font-weight: 700;
+}
+section h2::before {
+  content: ''; width: 28px; height: 2px;
+  background: var(--accent); border-radius: 1px;
+}
+p {
+  font-size: 16px; color: var(--text-1); margin-bottom: 16px;
+  max-width: 720px; line-height: 1.8;
+}
+p strong { color: var(--text-0); font-weight: 700; }
+.child-box {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08) 0%, rgba(var(--accent-rgb), 0.03) 100%);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px; padding: 24px 28px; margin: 18px 0;
+}
+.child-box .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--accent); font-weight: 700; margin-bottom: 10px;
+}
+.child-box p { color: var(--text-1); font-size: 16px; margin: 0; line-height: 1.85; }
+.pulo-box {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.12) 0%, rgba(var(--accent-rgb), 0.04) 100%);
+  border: 2px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: 16px; padding: 26px 30px; margin: 18px 0;
+  position: relative;
+}
+.pulo-box .label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); font-weight: 800; margin-bottom: 12px;
+}
+.pulo-box p { color: var(--text-0); font-size: 17px; margin: 0; line-height: 1.8; font-weight: 500; }
+.ninguem-box {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.09) 0%, rgba(139, 92, 246, 0.03) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-left: 4px solid var(--c2);
+  border-radius: 14px; padding: 26px 30px; margin: 18px 0;
+}
+.ninguem-box .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--c2); font-weight: 700; margin-bottom: 10px;
+}
+.ninguem-box p { color: var(--text-1); font-size: 15.5px; margin: 0; line-height: 1.85; }
+.insights-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 18px 0; }
+.insight-card {
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  border: 1px solid var(--border-0); border-left: 3px solid var(--c2);
+  border-radius: 12px; padding: 20px 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.insight-card .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--c2); font-weight: 700; margin-bottom: 8px;
+}
+.insight-card p { font-size: 15px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.bloom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+@media (max-width: 640px) { .bloom-grid { grid-template-columns: 1fr; } }
+.bloom-item {
+  background: var(--bg-1);
+  border: 1px solid var(--border-0); border-radius: 12px;
+  padding: 18px 20px;
+}
+.bloom-item .bloom-title {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.bloom-item .bloom-content { font-size: 14px; color: var(--text-1); line-height: 1.65; }
+.connections-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0; }
+.conn-card {
+  background: linear-gradient(135deg, rgba(59, 91, 219, 0.05) 0%, rgba(59, 91, 219, 0.02) 100%);
+  border: 1px solid rgba(59, 91, 219, 0.18);
+  border-left: 3px solid var(--c1); border-radius: 12px;
+  padding: 18px 22px;
+}
+.conn-card h4 { font-size: 12px; font-weight: 700; color: var(--c1); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+.conn-card p { font-size: 14.5px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.related-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.related-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 8px;
+  background: var(--bg-1);
+  border: 1px solid var(--border-0);
+  border-left: 3px solid var(--c0);
+  color: var(--text-0); font-size: 13px; font-weight: 600;
+  text-decoration: none; transition: all 0.2s;
+}
+.related-link:hover { background: var(--bg-2); transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.related-link .related-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.critique-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0; }
+.critique-card {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.04) 0%, rgba(239, 68, 68, 0.02) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  border-left: 3px solid var(--c3); border-radius: 12px;
+  padding: 18px 22px;
+}
+.critique-card p { font-size: 14.5px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.antithesis {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.07) 0%, rgba(249, 115, 22, 0.03) 100%);
+  border: 1px solid rgba(249, 115, 22, 0.25); border-left: 3px solid var(--c4);
+  border-radius: 12px; padding: 20px 24px; margin-top: 18px;
+}
+.antithesis .label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--c4); font-weight: 700; margin-bottom: 8px;
+}
+.antithesis p { font-size: 15px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.questions-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 18px 0; }
+.question-item {
+  background: var(--bg-1);
+  border: 1px solid var(--border-0); border-left: 3px solid var(--c1);
+  border-radius: 12px; padding: 16px 20px; font-size: 14.5px;
+  color: var(--text-1); line-height: 1.7;
+}
+.refs-list { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+.ref-item {
+  display: flex; gap: 14px; padding: 16px 18px;
+  background: var(--bg-1); border: 1px solid var(--border-0);
+  border-radius: 10px; text-decoration: none; transition: all .2s;
+}
+.ref-item:hover {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.04);
+  transform: translateX(3px);
+}
+.ref-item .ref-tag {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 4px 10px; border-radius: 5px; font-weight: 700;
+  background: rgba(var(--accent-rgb), 0.12); color: var(--accent);
+  height: fit-content; white-space: nowrap;
+}
+.ref-item .ref-body { flex: 1; min-width: 0; }
+.ref-item .ref-desc { font-size: 14px; color: var(--text-0); font-weight: 600; margin-bottom: 4px; display: block; }
+.ref-item .ref-url { font-size: 11px; color: var(--text-3); word-break: break-all; display: block; }
+.nav-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 72px; padding-top: 36px; border-top: 1px solid var(--border-0);
+  font-size: 13px; gap: 16px; flex-wrap: wrap;
+}
+.nav-link {
+  color: var(--accent); text-decoration: none; font-weight: 600;
+  transition: all 0.2s ease; max-width: 40%;
+}
+.nav-link:hover { color: var(--c2); }
+.nav-link.center {
+  padding: 8px 18px; border-radius: 8px;
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+<span class="block">Arquitetura de Escolha</span>
+<span class="sep">·</span>
+<span>Arquitetura de Escolha</span>
+<span class="sep">·</span>
+<span>Experimento 22 de 236</span>
+<span class="sep">·</span>
+<a href="radar-experimentos-sociais.html">← Voltar ao Radar</a>
+</div>
+<div class="hero">
+<div class="num">022</div>
+<h1>Ancoragem (Kahneman &amp; Tversky)</h1>
+<p class="anchor">Em negociação, fazer a PRIMEIRA oferta é estratégico, define tudo.</p>
+<div class="meta">
+<span>Arquitetura de Escolha</span>
+<span>Arquitetura de Escolha</span>
+<span>Robustez: Clássico</span>
+</div>
+<p class="desc">Kahneman e Tversky (1974) demonstraram que quando pessoas estimam valores, uma âncora numérica inicial influencia drasticamente o resultado final. No…</p>
+</div>
+<section>
+<h2>Em Linguagem Simples</h2>
+<div class="child-box">
+<div class="label">Como você explicaria para uma criança curiosa</div>
+<p>Se eu pergunto se Gandhi morreu antes ou depois dos 140 anos, você chuta um número alto. Se pergunto antes ou depois dos 30, você chuta baixo. O primeiro número gruda no cérebro e puxa a resposta, mesmo sendo absurdo. Tudo que te mostram primeiro vira âncora.</p>
+</div>
+</section>
+<section>
+<h2>Por Que Isso Importa</h2>
+<p>A âncoragem explica por que primeiro preço oferecido em negociação é crítico. Determina todo o espaço de barganha. Também explica inflação de preços em mercados, primeira cotação define percepção de 'justo'. Em medicina, diagnósticos iniciais (mesmo equivocados) ancoram médicos. Em justiça, primeira sentença sugerida pelo promotor afeta jurados. Compreender isto redesenha como apresentamos…</p>
+</section>
+<section>
+<h2>O Pulo do Gato</h2>
+<div class="pulo-box">
+<div class="label">O insight que muda tudo</div>
+<p>Em negociação, fazer a PRIMEIRA oferta é estratégico, define tudo. Em processos de compra B2B, o primeiro preço cotado pelo vendedor aniquila poder de barganha do comprador. Empresas como Amazon usam isto: 'preço de lista' alto cria âncora mesmo em desconto.</p>
+</div>
+</section>
+<section>
+<h2>O Que Ninguém Está Falando</h2>
+<div class="ninguem-box">
+<div class="label">Crítica honesta</div>
+<p>Estudos recentes (Alevy et al., 2011; Furnham &amp; Boo, 2011) encontram que o efeito pode ser menor em contextos reais (10-15%) do que em laboratório (30-40%). Quando pessoas têm expertise ou experiência prévia com o domínio, a âncora é menos poderosa. Crítica metodológica: muitos estudos não controlam para 'regression to the mean', participantes podem simplesmente estar estimando próximo à média histórica. Strack &amp; Mussweiler (2004) propuseram que âncora ativa conhecimento relacionado (mecanismo), mas isto não explica por que âncoras sabidamente aleatórias ainda funcionam. Replicações fracas encontraram efeitos de tamanho muito menor.</p>
+</div>
+</section>
+<section>
+<h2>Dois Outros Insights Centrais</h2>
+<div class="insights-grid">
+<div class="insight-card">
+<div class="label">Insight Complementar</div>
+<p>Em recrutamento, salário anterior do candidato anquora offer de salário (mesmo quando irrelevante para o cargo). HR que conhece isto pode contornar pedindo 'range esperado' em vez de histórico salarial.</p>
+</div>
+<div class="insight-card">
+<div class="label">Insight Complementar</div>
+<p>Em design de comunicação, a primeira estatística ou número citado fixa expectativa. empresa nascente apresentando growth rate iniciam com número alto. Governos usam isto em comunicação pública sobre inflação ou desemprego.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Taxonomia de Bloom Aplicada</h2>
+<div class="bloom-grid">
+<div class="bloom-item"><div class="bloom-title">1. Lembrar</div><div class="bloom-content">Em uma frase, quem conduziu <strong>Ancoragem (Kahneman &amp; Tversky)</strong>, quando aconteceu e qual era a pergunta central?</div></div>
+<div class="bloom-item"><div class="bloom-title">2. Entender</div><div class="bloom-content">Explique com suas palavras por que o resultado de <strong>Ancoragem (Kahneman &amp; Tversky)</strong> contraria o senso comum sobre arquitetura de escolha.</div></div>
+<div class="bloom-item"><div class="bloom-title">3. Aplicar</div><div class="bloom-content">Aponte uma situação da sua rotina onde a dinâmica de <strong>Ancoragem (Kahneman &amp; Tversky)</strong> está operando agora, sem ninguém nomear.</div></div>
+<div class="bloom-item"><div class="bloom-title">4. Analisar</div><div class="bloom-content">Liste três variáveis do desenho original. O que aconteceria com o resultado se você alterasse cada uma delas?</div></div>
+<div class="bloom-item"><div class="bloom-title">5. Avaliar</div><div class="bloom-content">As críticas ao estudo enfraquecem o insight prático? Em que contextos o efeito ainda se mantém de pé?</div></div>
+<div class="bloom-item"><div class="bloom-title">6. Criar</div><div class="bloom-content">Desenhe uma intervenção concreta (ritual, política, ambiente) que neutralize o efeito de <strong>Ancoragem (Kahneman &amp; Tversky)</strong> no seu time. Como você saberia que funcionou?</div></div>
+</div>
+</section>
+<section>
+<h2>Conexões Sistêmicas</h2>
+<div class="connections-grid">
+<div class="conn-card"><h4>Conexões</h4><p>EMPRESAS: Amazon Prime Day exibe 'preço de lista' alto antes do desconto. Imobiliárias oferecem 'preço pedido' sabidamente inflacionado. Consultoria estratégica sempre começa com estatísticas âncoras. DINÂMICA SOCIAL: Negociações salariais (primeiro a falar perde). Processos judiciais (primeira demanda do promotor). Debates políticos (primeira alegação fixa narrativa). SISTEMAS: Inflação de preços em mercados com informação assimétrica. Bolsas de valores, abertura do dia fica como âncora para todo o trading.</p></div>
+</div>
+<h3 style="font-size:14px;color:var(--text-2);margin:20px 0 10px;font-weight:600;">Experimentos Relacionados</h3>
+<div class="related-grid">
+<a class="related-link" href="es-026-efeito-de-enquadramento-framing.html"><span class="related-dot" style="background:#6366f1"></span>Efeito de Enquadramento (Framing)</a>
+<a class="related-link" href="es-038-efeito-primazia-e-recencia.html"><span class="related-dot" style="background:#6366f1"></span>Efeito Primazia e Recência</a>
+<a class="related-link" href="es-065-efeito-isca.html"><span class="related-dot" style="background:#6366f1"></span>Efeito Isca</a>
+<a class="related-link" href="es-077-efeito-de-contraste.html"><span class="related-dot" style="background:#6366f1"></span>Efeito de Contraste</a>
+</div>
+</section>
+<section>
+<h2>Críticas e Antítese</h2>
+<div class="critique-grid">
+<div class="critique-card"><p>Tamanho do efeito em campo é significativamente menor que em laboratório.</p></div>
+<div class="critique-card"><p>Replicação direta com online samples (Mussweiler et al., 2015) encontrou efeito de ~15% vs 30%+ em laboratório.</p></div>
+<div class="critique-card"><p>Epley &amp; Gilovich.</p></div>
+<div class="critique-card"><p>mostraram que se você pede ao participante para DESANCORAR deliberadamente, o efeito some.</p></div>
+<div class="critique-card"><p>Kritisch: Müller.</p></div>
+<div class="critique-card"><p>meta-análise encontrou publication viés forte, estudos com efeito nulo não foram publicados.</p></div>
+</div>
+<div class="antithesis"><div class="label">Contra-argumento Principal</div><p>Mesmo em campo, efeito pequeno (10%) em mercados multimilionários = bilhões impactados.</p></div>
+</section>
+<section>
+<h2>Perguntas Para Pensar Fora da Caixa</h2>
+<div class="questions-grid">
+<div class="question-item">Se você reencenasse <strong>Ancoragem (Kahneman &amp; Tversky)</strong> na sua empresa hoje, o resultado seria parecido? O que do seu contexto mudaria o efeito?</div>
+<div class="question-item">Qual parte deste fenômeno você já viu acontecer sem ninguém nomear? Onde a dinâmica estava rodando em silêncio?</div>
+<div class="question-item">Se os participantes soubessem que estavam sendo estudados, o efeito desapareceria? Isso enfraquece ou reforça o insight?</div>
+<div class="question-item">Quem ganha quando a lição de <strong>Ancoragem (Kahneman &amp; Tversky)</strong> é esquecida? Que instituições preferem fingir que isso não se aplica a elas?</div>
+<div class="question-item">Qual seria a versão contrária do experimento, um desenho onde o efeito não aconteceria? O que esse contexto nos ensina sobre liberdade?</div>
+</div>
+</section>
+<section>
+<h2>Fontes e Próximos Passos</h2>
+<div class="refs-list">
+<a class="ref-item" href="https://doi.org/10.1126/science.185.4157.1124" rel="noopener" target="_blank"><span class="ref-tag">Artigo Original</span><span class="ref-body"><span class="ref-desc">Publicação seminal do experimento</span><span class="ref-url">https://doi.org/10.1126/science.185.4157.1124</span></span></a>
+<a class="ref-item" href="https://www.cs.tufts.edu/comp/150AIH/pdf/TverskyKa74.pdf" rel="noopener" target="_blank"><span class="ref-tag">PDF Free</span><span class="ref-body"><span class="ref-desc">PDF gratuito (autor_uni): Ancoragem (Kahneman &amp; Tversky)</span><span class="ref-url">https://www.cs.tufts.edu/comp/150AIH/pdf/TverskyKa74.pdf</span></span></a>
+
+    <a class="ref-item" href="https://www.youtube.com/watch?v=5k6U4roEnbE" rel="noopener" target="_blank"><span class="ref-tag">Explainer / Aula</span><span class="ref-body"><span class="ref-desc">Anchoring Bias: How The Mind Is Biased By First Impressions (Cognitive Biases In A Nutshell) — IQrius</span><span class="ref-url">https://www.youtube.com/watch?v=5k6U4roEnbE</span></span></a></div>
+<div class="nav-footer">
+<a class="nav-link" href="es-021-experimento-da-sala-de-espera-conformidade-em-acao.html">← Experimento da Sala de Espera (Conformidade em Ação)</a>
+<a class="nav-link center" href="radar-experimentos-sociais.html">◉ Radar</a>
+<a class="nav-link" href="es-023-efeito-dunning-kruger.html" style="text-align:right">Efeito Dunning-Kruger →</a>
+</div>
+</section>
+</div>
+</body>
+</html>

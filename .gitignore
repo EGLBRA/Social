@@ -1,0 +1,17 @@
+# Planilhas e arquivos de trabalho (nao vao para o site)
+*.xlsx
+*.xls
+*.csv
+.~lock.*#
+
+# Pastas de trabalho / bastidores
+Old/
+_backup_html/
+_pipeline/
+_log/
+.claude/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

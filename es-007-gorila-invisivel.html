@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ES-007 · Gorila Invisível · Radar de Experimentos Sociais</title>
+<style>
+:root {
+  --bg-0: #ffffff;
+  --bg-1: #f7f7f9;
+  --bg-2: #eeeef2;
+  --bg-3: #e4e4ea;
+  --accent: #ef4444;
+  --accent-rgb: 239,68,68;
+  --text-0: #1a1a2e;
+  --text-1: #2d2d44;
+  --text-2: #4a4a62;
+  --text-3: #6e6e88;
+  --border-0: #e0e0e8;
+  --c0: #ef4444;
+  --c1: #3b5bdb;
+  --c2: #8b5cf6;
+  --c3: #ef4444;
+  --c4: #f97316;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+.page { max-width: 920px; margin: 0 auto; padding: 48px 28px 100px; }
+.topbar {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 36px;
+  font-size: 11px; color: var(--text-3); text-transform: uppercase;
+  letter-spacing: 0.12em; font-weight: 600; flex-wrap: wrap;
+}
+.topbar .block {
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent); padding: 4px 12px; border-radius: 20px; font-weight: 700;
+}
+.topbar .sep { color: var(--border-0); margin: 0 4px; }
+.topbar a { color: var(--text-3); text-decoration: none; transition: color .2s; }
+.topbar a:hover { color: var(--accent); }
+.hero { margin-bottom: 48px; }
+.hero .num {
+  font-size: 84px; font-weight: 900; color: rgba(var(--accent-rgb), 0.1);
+  line-height: 1; margin-bottom: -20px; letter-spacing: -3px;
+}
+.hero h1 {
+  font-size: 44px; font-weight: 800; color: var(--text-0);
+  margin-bottom: 14px; letter-spacing: -0.5px; line-height: 1.15;
+}
+.hero .anchor {
+  font-size: 18px; color: var(--text-1); font-style: italic;
+  border-left: 3px solid var(--accent); padding-left: 18px; margin-bottom: 22px;
+  max-width: 700px; line-height: 1.6;
+}
+.hero .meta {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  font-size: 11px; color: var(--text-3); margin-bottom: 20px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.hero .meta span {
+  background: var(--bg-2); padding: 5px 12px;
+  border-radius: 8px; border: 1px solid var(--border-0); font-weight: 600;
+}
+.hero .desc { font-size: 16px; color: var(--text-1); max-width: 720px; line-height: 1.8; }
+section { margin-bottom: 56px; }
+section h2 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); margin-bottom: 22px;
+  display: flex; align-items: center; gap: 12px; font-weight: 700;
+}
+section h2::before {
+  content: ''; width: 28px; height: 2px;
+  background: var(--accent); border-radius: 1px;
+}
+p {
+  font-size: 16px; color: var(--text-1); margin-bottom: 16px;
+  max-width: 720px; line-height: 1.8;
+}
+p strong { color: var(--text-0); font-weight: 700; }
+.child-box {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08) 0%, rgba(var(--accent-rgb), 0.03) 100%);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px; padding: 24px 28px; margin: 18px 0;
+}
+.child-box .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--accent); font-weight: 700; margin-bottom: 10px;
+}
+.child-box p { color: var(--text-1); font-size: 16px; margin: 0; line-height: 1.85; }
+.pulo-box {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.12) 0%, rgba(var(--accent-rgb), 0.04) 100%);
+  border: 2px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: 16px; padding: 26px 30px; margin: 18px 0;
+  position: relative;
+}
+.pulo-box .label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--accent); font-weight: 800; margin-bottom: 12px;
+}
+.pulo-box p { color: var(--text-0); font-size: 17px; margin: 0; line-height: 1.8; font-weight: 500; }
+.ninguem-box {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.09) 0%, rgba(139, 92, 246, 0.03) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-left: 4px solid var(--c2);
+  border-radius: 14px; padding: 26px 30px; margin: 18px 0;
+}
+.ninguem-box .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--c2); font-weight: 700; margin-bottom: 10px;
+}
+.ninguem-box p { color: var(--text-1); font-size: 15.5px; margin: 0; line-height: 1.85; }
+.insights-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 18px 0; }
+.insight-card {
+  background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  border: 1px solid var(--border-0); border-left: 3px solid var(--c2);
+  border-radius: 12px; padding: 20px 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.insight-card .label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--c2); font-weight: 700; margin-bottom: 8px;
+}
+.insight-card p { font-size: 15px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.bloom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+@media (max-width: 640px) { .bloom-grid { grid-template-columns: 1fr; } }
+.bloom-item {
+  background: var(--bg-1);
+  border: 1px solid var(--border-0); border-radius: 12px;
+  padding: 18px 20px;
+}
+.bloom-item .bloom-title {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent); font-weight: 700; margin-bottom: 8px;
+}
+.bloom-item .bloom-content { font-size: 14px; color: var(--text-1); line-height: 1.65; }
+.connections-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0; }
+.conn-card {
+  background: linear-gradient(135deg, rgba(59, 91, 219, 0.05) 0%, rgba(59, 91, 219, 0.02) 100%);
+  border: 1px solid rgba(59, 91, 219, 0.18);
+  border-left: 3px solid var(--c1); border-radius: 12px;
+  padding: 18px 22px;
+}
+.conn-card h4 { font-size: 12px; font-weight: 700; color: var(--c1); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+.conn-card p { font-size: 14.5px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.related-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.related-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 8px;
+  background: var(--bg-1);
+  border: 1px solid var(--border-0);
+  border-left: 3px solid var(--c0);
+  color: var(--text-0); font-size: 13px; font-weight: 600;
+  text-decoration: none; transition: all 0.2s;
+}
+.related-link:hover { background: var(--bg-2); transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.related-link .related-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.critique-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0; }
+.critique-card {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.04) 0%, rgba(239, 68, 68, 0.02) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  border-left: 3px solid var(--c3); border-radius: 12px;
+  padding: 18px 22px;
+}
+.critique-card p { font-size: 14.5px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.antithesis {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.07) 0%, rgba(249, 115, 22, 0.03) 100%);
+  border: 1px solid rgba(249, 115, 22, 0.25); border-left: 3px solid var(--c4);
+  border-radius: 12px; padding: 20px 24px; margin-top: 18px;
+}
+.antithesis .label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--c4); font-weight: 700; margin-bottom: 8px;
+}
+.antithesis p { font-size: 15px; margin-bottom: 0; color: var(--text-1); line-height: 1.75; }
+.questions-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 18px 0; }
+.question-item {
+  background: var(--bg-1);
+  border: 1px solid var(--border-0); border-left: 3px solid var(--c1);
+  border-radius: 12px; padding: 16px 20px; font-size: 14.5px;
+  color: var(--text-1); line-height: 1.7;
+}
+.refs-list { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+.ref-item {
+  display: flex; gap: 14px; padding: 16px 18px;
+  background: var(--bg-1); border: 1px solid var(--border-0);
+  border-radius: 10px; text-decoration: none; transition: all .2s;
+}
+.ref-item:hover {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.04);
+  transform: translateX(3px);
+}
+.ref-item .ref-tag {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 4px 10px; border-radius: 5px; font-weight: 700;
+  background: rgba(var(--accent-rgb), 0.12); color: var(--accent);
+  height: fit-content; white-space: nowrap;
+}
+.ref-item .ref-body { flex: 1; min-width: 0; }
+.ref-item .ref-desc { font-size: 14px; color: var(--text-0); font-weight: 600; margin-bottom: 4px; display: block; }
+.ref-item .ref-url { font-size: 11px; color: var(--text-3); word-break: break-all; display: block; }
+.nav-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 72px; padding-top: 36px; border-top: 1px solid var(--border-0);
+  font-size: 13px; gap: 16px; flex-wrap: wrap;
+}
+.nav-link {
+  color: var(--accent); text-decoration: none; font-weight: 600;
+  transition: all 0.2s ease; max-width: 40%;
+}
+.nav-link:hover { color: var(--c2); }
+.nav-link.center {
+  padding: 8px 18px; border-radius: 8px;
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+<span class="block">Manipulação das Emoções</span>
+<span class="sep">·</span>
+<span>Expectativas e Contexto</span>
+<span class="sep">·</span>
+<span>Experimento 7 de 236</span>
+<span class="sep">·</span>
+<a href="radar-experimentos-sociais.html">← Voltar ao Radar</a>
+</div>
+<div class="hero">
+<div class="num">007</div>
+<h1>Gorila Invisível</h1>
+<p class="anchor">A atenção é zero-sum: cada recurso cognitivo alocado a uma tarefa é recurso não disponível para outras.</p>
+<div class="meta">
+<span>Manipulação das Emoções</span>
+<span>Expectativas e Contexto</span>
+<span>Robustez: Clássico</span>
+</div>
+<p class="desc">Christopher Simons e Daniel Chabris (1999) demonstraram um fenômeno cognitivo radical: a cegueira por falta de atenção. No experimento original, participantes…</p>
+</div>
+<section>
+<h2>Em Linguagem Simples</h2>
+<div class="child-box">
+<div class="label">Como você explicaria para uma criança curiosa</div>
+<p>Um time passa uma bola e te pedem para contar os passes. No meio do vídeo, um gorila atravessa a tela dançando, e metade das pessoas não vê. A gente só enxerga aquilo que está procurando, e enquanto foca em uma coisa, o mundo inteiro pode estar passando do lado sem ser notado.</p>
+</div>
+</section>
+<section>
+<h2>Por Que Isso Importa</h2>
+<p>O experimento prova que CONSCIÊNCIA é seletiva, não objetiva. Não vemos 'o que está lá', vemos 'o que esperamos ver' e 'o que foi priorizado pela atenção'. Isso tem implicações profundas: a realidade vivida é construída pela atenção, não descoberta. Para organizações, significa que relatórios, painel e KPIs (aquilo que escolhemos medir) determinam qual realidade os líderes 'veem'. Se não…</p>
+</section>
+<section>
+<h2>O Pulo do Gato</h2>
+<div class="pulo-box">
+<div class="label">O insight que muda tudo</div>
+<p>A atenção é zero-sum: cada recurso cognitivo alocado a uma tarefa é recurso não disponível para outras. Participantes não falharam em ver porque tinham déficit visual, falharam porque o córtex alocou ~90% da capacidade para contar passes. Em organizações, executivos com muitos KPIs (lucro, crescimento, retenção, satisfação, inovação)…</p>
+</div>
+</section>
+<section>
+<h2>O Que Ninguém Está Falando</h2>
+<div class="ninguem-box">
+<div class="label">Crítica honesta</div>
+<p>O vídeo virou viral em palestra TED (mais de 50M views), transformando um experimento laboratorial em fenômeno cultural. Mas a popularização criou várias distorções. Primeira: o 50% é para observadores naïve (primeira vez). Se você SABE que pode haver um gorila, detecção sobe para 80%+. Segunda: a cegueira por falta de atenção é diferente de 'não estar prestando atenção', é um fenômeno neurológico onde informação visual ENTRA no olho mas não chega à consciência. Terceira: Simons e Chabris frequentemente alertam que o experimento é sobre ATENÇÃO seletiva, não sobre estupidez. Chabris é até advogado defensivo: 'As pessoas não são burras, apenas seu cérebro prioriza diferentes informações. É uma característica, não um bug.' Quarta: replicações modernas usando eye-tracking mostram que alguns 'não-vistos' do gorila FIZERAM contato visual com o gorila, processaram mas não integraram conscientemente. Não é um fenômeno de detecção periférica, é de consciência.</p>
+</div>
+</section>
+<section>
+<h2>Dois Outros Insights Centrais</h2>
+<div class="insights-grid">
+<div class="insight-card">
+<div class="label">Insight Complementar</div>
+<p>Expectativa estrutura percepção: participantes que foram ALERTADOS de 'algo inesperado pode aparecer' viram o gorila em 80%+ dos casos. Expectativa ativa busca pré-cognitiva. Em organizações, isso explica por que 'surpresas' no mercado (Kodak não vendo fotografia digital, Blockbuster não vendo streaming) não eram surpresas para outsiders. Outsiders esperavam; insiders não. times de contestação, strategic foresight, cenários futuros, são mecanismos que ativam expectativa para 'gorilas' (mudanças estruturais) que a operação rotineira não detecta.</p>
+</div>
+<div class="insight-card">
+<div class="label">Insight Complementar</div>
+<p>Negação é a resposta padrão quando confrontado: participantes não apenas não viram o gorila, quando informados, inicialmente negam. 'Isso não é possível, teria visto.' A negação reflete como o cérebro lida com violação de expectativa, não integra a anomalia na narrativa existente. Em organizações, quando dados contradizem modelo mental (retorno que liderança ignora, sinais de crise que são negados), a reação é negação, não integração. Criar 'espaço psicológico seguro' para anomalias (Edmondson, 2018: psychological safety) é critical, permite que o cérebro processe o gorila antes de reagir defensivamente.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Taxonomia de Bloom Aplicada</h2>
+<div class="bloom-grid">
+<div class="bloom-item"><div class="bloom-title">1. Lembrar</div><div class="bloom-content">Em uma frase, quem conduziu <strong>Gorila Invisível</strong>, quando aconteceu e qual era a pergunta central?</div></div>
+<div class="bloom-item"><div class="bloom-title">2. Entender</div><div class="bloom-content">Explique com suas palavras por que o resultado de <strong>Gorila Invisível</strong> contraria o senso comum sobre expectativas e contexto.</div></div>
+<div class="bloom-item"><div class="bloom-title">3. Aplicar</div><div class="bloom-content">Aponte uma situação da sua rotina onde a dinâmica de <strong>Gorila Invisível</strong> está operando agora, sem ninguém nomear.</div></div>
+<div class="bloom-item"><div class="bloom-title">4. Analisar</div><div class="bloom-content">Liste três variáveis do desenho original. O que aconteceria com o resultado se você alterasse cada uma delas?</div></div>
+<div class="bloom-item"><div class="bloom-title">5. Avaliar</div><div class="bloom-content">As críticas ao estudo enfraquecem o insight prático? Em que contextos o efeito ainda se mantém de pé?</div></div>
+<div class="bloom-item"><div class="bloom-title">6. Criar</div><div class="bloom-content">Desenhe uma intervenção concreta (ritual, política, ambiente) que neutralize o efeito de <strong>Gorila Invisível</strong> no seu time. Como você saberia que funcionou?</div></div>
+</div>
+</section>
+<section>
+<h2>Conexões Sistêmicas</h2>
+<div class="connections-grid">
+<div class="conn-card"><h4>Organizacionais</h4><p>KPIs determinam cegueira: se você mede apenas lucro, fica cego para atrito de cultura, burnout, reputação de marca. HP em 1990s media 'velocity' (ciclos de produto) mas era cego para qualidade de código, até que reputação explodiu. AWS inverte: Amazon mede obsessivamente 'customer obsession' (NPS, suportes resolvidos no primeiro contato) e é 'cega' para margin de curto prazo se isso afeta cliente. empresa nascente que medem traction (DAU, MRR) mas são cegas para churn de power users até ser tarde. Solução: monitoramento de 'gorilas', métricas de alerta precoce (atrito, dívida técnica, satisfação de engenheiros, violações de conformidade) paralelas a métricas de negócio.</p></div>
+<div class="conn-card"><h4>Sociais</h4><p>Cegueira par falta de atenção explica negacionismo, dados sobre mudança climática existem, mas a atenção não foi alocada. Viés de confirmação amplifica: quando vê um dado que contradiz modelo, cérebro não processa.</p></div>
+<div class="conn-card"><h4>Sistêmicas</h4><p>Organizações como sistemas de atenção distribuída, cada pessoa, cada departamento aloca atenção a diferentes sinais. Quando sinais não são centralizados (comando único de crise, task force), o sistema todo fica cego. Pearl Harbor não era falta de inteligência, era alocação de atenção aos sinais errados (Japão atacaria China, não EUA).</p></div>
+</div>
+<h3 style="font-size:14px;color:var(--text-2);margin:20px 0 10px;font-weight:600;">Experimentos Relacionados</h3>
+<div class="related-grid">
+<a class="related-link" href="es-030-vies-de-disponibilidade.html"><span class="related-dot" style="background:#f97316"></span>Viés de Disponibilidade</a>
+<a class="related-link" href="es-037-efeito-spotlight-holofote.html"><span class="related-dot" style="background:#ef4444"></span>Efeito Spotlight (Holofote)</a>
+<a class="related-link" href="es-038-efeito-primazia-e-recencia.html"><span class="related-dot" style="background:#6366f1"></span>Efeito Primazia e Recência</a>
+<a class="related-link" href="es-073-negligencia-da-taxa-base.html"><span class="related-dot" style="background:#f97316"></span>Negligência da Taxa Base</a>
+</div>
+</section>
+<section>
+<h2>Críticas e Antítese</h2>
+<div class="critique-grid">
+<div class="critique-card"><p>Tarefa artificial, contar passes em vídeo não reflete atenção em contexto real.</p></div>
+<div class="critique-card"><p>Simons frequentemente nota: participantes NÃO são 'burros', é sobre prioridades cognitivas.</p></div>
+<div class="critique-card"><p>Eye-tracking (Memmert et al., 2010) mostrou que alguns gorilas RECEBEM fixação de olho, processamento periférico acontece mas não entra em consciência. O fenômeno é mais sobre integração consciente que sobre detecção.</p></div>
+<div class="critique-card"><p>Tamanho de efeito (50%) é específico do vídeo original; variar cor, tamanho, movimento do gorila muda significativamente.</p></div>
+<div class="critique-card"><p>A interpretação popular 'você não vê o que não espera' é simplista, Simons argumenta que é mais 'você aloca recursos atencionais a expectativas'.</p></div>
+</div>
+<div class="antithesis"><div class="label">Contra-argumento Principal</div><p>Experimento é sobre atenção seletiva em tarefa artificial, não sobre insight geral de que 'as pessoas perdem mudanças importantes'. Em cenários com importância real percebida (segurança, saúde), atenção reorienta mais rapidamente.</p></div>
+</section>
+<section>
+<h2>Perguntas Para Pensar Fora da Caixa</h2>
+<div class="questions-grid">
+<div class="question-item">Se você reencenasse <strong>Gorila Invisível</strong> na sua empresa hoje, o resultado seria parecido? O que do seu contexto mudaria o efeito?</div>
+<div class="question-item">Qual parte deste fenômeno você já viu acontecer sem ninguém nomear? Onde a dinâmica estava rodando em silêncio?</div>
+<div class="question-item">Se os participantes soubessem que estavam sendo estudados, o efeito desapareceria? Isso enfraquece ou reforça o insight?</div>
+<div class="question-item">Quem ganha quando a lição de <strong>Gorila Invisível</strong> é esquecida? Que instituições preferem fingir que isso não se aplica a elas?</div>
+<div class="question-item">Qual seria a versão contrária do experimento, um desenho onde o efeito não aconteceria? O que esse contexto nos ensina sobre liberdade?</div>
+</div>
+</section>
+<section>
+<h2>Fontes e Próximos Passos</h2>
+<div class="refs-list">
+<a class="ref-item" href="https://pubmed.ncbi.nlm.nih.gov/10535957/" rel="noopener" target="_blank"><span class="ref-tag">Artigo Original</span><span class="ref-body"><span class="ref-desc">Publicação seminal do experimento</span><span class="ref-url">https://pubmed.ncbi.nlm.nih.gov/10535957/</span></span></a>
+<a class="ref-item" href="http://www.chabris.com/Simons1999.pdf" rel="noopener" target="_blank"><span class="ref-tag">PDF Free</span><span class="ref-body"><span class="ref-desc">PDF gratuito (autor_uni): Gorila Invisível</span><span class="ref-url">http://www.chabris.com/Simons1999.pdf</span></span></a>
+
+
+
+    <a class="ref-item" href="https://www.youtube.com/watch?v=vJG698U2Mvo" rel="noopener" target="_blank"><span class="ref-tag">Vídeo Original</span><span class="ref-body"><span class="ref-desc">selective attention test — Daniel Simons</span><span class="ref-url">https://www.youtube.com/watch?v=vJG698U2Mvo</span></span></a>
+    <a class="ref-item" href="https://www.youtube.com/watch?v=IGQmdoK_ZfY" rel="noopener" target="_blank"><span class="ref-tag">Vídeo Original</span><span class="ref-body"><span class="ref-desc">The Monkey Business Illusion — Daniel Simons</span><span class="ref-url">https://www.youtube.com/watch?v=IGQmdoK_ZfY</span></span></a>
+    <a class="ref-item" href="https://www.youtube.com/watch?v=_bnnmWYI0lM" rel="noopener" target="_blank"><span class="ref-tag">Explainer / Aula</span><span class="ref-body"><span class="ref-desc">Selective Attention Test — Marissa Webb Smith</span><span class="ref-url">https://www.youtube.com/watch?v=_bnnmWYI0lM</span></span></a></div>
+<div class="nav-footer">
+<a class="nav-link" href="es-006-caverna-dos-ladroes-robbers-cave.html">← Caverna dos Ladrões (Robbers Cave)</a>
+<a class="nav-link center" href="radar-experimentos-sociais.html">◉ Radar</a>
+<a class="nav-link" href="es-008-experimento-rosenhan.html" style="text-align:right">Experimento Rosenhan →</a>
+</div>
+</section>
+</div>
+</body>
+</html>
